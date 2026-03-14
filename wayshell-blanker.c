@@ -29,6 +29,10 @@ static void on_activate(GtkApplication *app, gpointer data) {
     g_signal_connect_swapped(click, "pressed", G_CALLBACK(g_application_quit), app);
     gtk_widget_add_controller(GTK_WIDGET(win), GTK_EVENT_CONTROLLER(click));
 
+    GtkEventController *motion = gtk_event_controller_motion_new();
+    g_signal_connect_swapped(motion, "motion", G_CALLBACK(g_application_quit), app);
+    gtk_widget_add_controller(GTK_WIDGET(win), motion);
+
     gtk_widget_set_cursor(GTK_WIDGET(win), gdk_cursor_new_from_name("none", NULL));
 
     gtk_window_present(win);
