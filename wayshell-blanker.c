@@ -39,11 +39,6 @@ static void on_activate(GtkApplication *app, gpointer data) {
 }
 
 int main(int argc, char **argv) {
-    /* GTK4 renamed the "ngl" renderer to "gl"; translate it here so we don't
-     * emit a spurious warning if the user has GSK_RENDERER=ngl in their env. */
-    if (g_strcmp0(g_getenv("GSK_RENDERER"), "ngl") == 0)
-        g_setenv("GSK_RENDERER", "gl", TRUE);
-
     GtkApplication *app = gtk_application_new("com.local.blanker", G_APPLICATION_DEFAULT_FLAGS);
     g_signal_connect(app, "activate", G_CALLBACK(on_activate), NULL);
     int status = g_application_run(G_APPLICATION(app), argc, argv);
